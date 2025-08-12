@@ -12,23 +12,67 @@ This library provides an async, modern database abstraction layer for the Web-Ba
 - **Performance**: Uses uvloop and connection pooling for optimal performance
 - **Parallel Testing**: Test suite designed for parallel execution
 
+## Project Structure
+
+```
+database-lib/
+├── src/
+│   └── database_lib/          # Main package
+│       ├── __init__.py
+│       ├── engine.py          # Async engine setup
+│       ├── session.py         # Session management  
+│       ├── base.py            # Base model class
+│       ├── models/            # Domain models
+│       │   ├── __init__.py
+│       │   ├── project.py
+│       │   ├── conversation.py
+│       │   ├── document.py
+│       │   └── repository.py
+│       ├── repositories/      # Repository pattern
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   └── ...
+│       ├── services/          # Business logic
+│       │   ├── __init__.py
+│       │   └── ...
+│       └── utils/             # Utilities
+│           ├── __init__.py
+│           ├── testing.py
+│           └── migrations.py
+├── tests/
+│   ├── conftest.py           # Pytest configuration
+│   ├── unit/                 # Unit tests
+│   ├── integration/          # Integration tests
+│   └── fixtures/             # Test fixtures
+├── examples/                 # Working examples (EDD)
+│   ├── 01_basic_usage/
+│   ├── 02_models/
+│   └── ...
+├── docs/                     # Documentation
+├── legacy/                   # Original database models
+│   └── database/
+├── pyproject.toml           # Project configuration
+├── .pre-commit-config.yaml  # Code quality hooks
+└── .github/workflows/       # CI/CD
+```
+
 ## Architecture Components
 
-### 1. Core Database Layer (`database/`)
+### 1. Core Database Layer (`src/database_lib/`)
 
-#### `database/engine.py`
+#### `engine.py`
 - Async SQLAlchemy engine configuration
 - Connection pooling setup
 - Database URL handling
 - Migration support integration
 
-#### `database/session.py`
+#### `session.py`
 - Async session management
 - Context managers for database operations
 - Transaction handling
 - Session lifecycle management
 
-#### `database/base.py`
+#### `base.py`
 - Base model class with common functionality
 - Timestamp mixins
 - JSON field serialization

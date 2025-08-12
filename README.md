@@ -42,14 +42,27 @@ A modern, async-first database library for the Web-Based Project Architect syste
 The library follows a layered architecture with clear separation of concerns:
 
 ```
-database_lib/
-├── engine.py          # Async engine configuration
-├── session.py         # Session management
-├── base.py            # Base model class
-├── models/            # Domain models
-├── repositories/      # Repository pattern
-├── services/          # Business logic
-└── utils/             # Utilities and helpers
+database-lib/
+├── src/
+│   └── database_lib/          # Main package
+│       ├── engine.py          # Async engine configuration
+│       ├── session.py         # Session management
+│       ├── base.py            # Base model class
+│       ├── models/            # Domain models
+│       ├── repositories/      # Repository pattern
+│       ├── services/          # Business logic
+│       └── utils/             # Utilities and helpers
+├── tests/
+│   ├── conftest.py           # Pytest configuration & real DB setup
+│   ├── unit/                 # Fast unit tests
+│   ├── integration/          # Integration tests with real DBs
+│   └── fixtures/             # Test fixtures
+├── examples/                 # Example-driven development
+│   ├── 01_basic_usage/       # Basic API usage examples
+│   ├── 02_models/            # Model usage patterns
+│   └── ...
+├── legacy/                   # Original database models
+└── pyproject.toml           # Modern Python packaging
 ```
 
 ### Core Models
@@ -91,21 +104,40 @@ The original database models are preserved in the `legacy/` directory for refere
 
 ## 🔧 Development Setup
 
-> **Note**: This section will be updated as the project structure is implemented.
-
 ```bash
 # Clone the repository
 git clone https://github.com/andresclaroavocado/legacy.git
 cd legacy
 
-# Install dependencies (coming soon)
+# Install Poetry (if not already installed)
+curl -sSL https://install.python-poetry.org | python3 -
+
+# Install dependencies
 poetry install
 
-# Run tests (coming soon)
-pytest
+# Install pre-commit hooks
+poetry run pre-commit install
 
-# Run tests in parallel (coming soon)
-pytest -n auto
+# Set up environment variables
+export DATABASE_URL="postgresql+asyncpg://user:pass@localhost/dbname"
+export TEST_DATABASE_URL="postgresql+asyncpg://user:pass@localhost/testdb"
+
+# Run tests (when implemented)
+poetry run pytest
+
+# Run tests in parallel
+poetry run pytest -n auto
+
+# Run with coverage
+poetry run pytest --cov=database_lib --cov-report=html
+
+# Run only integration tests with real databases
+poetry run pytest tests/integration/ -m database
+
+# Run code quality checks
+poetry run ruff check .
+poetry run ruff format .
+poetry run mypy src/
 ```
 
 ## 📚 Documentation
